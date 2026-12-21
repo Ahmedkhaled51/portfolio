@@ -36,6 +36,8 @@ export function MediaUploader({ kind, onUploaded }: Props) {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    // React events bubble through the dialog's portal: without this, the form around the picker saves too.
+    event.stopPropagation();
     if (!file || problem) return;
     if (!alt.trim()) {
       setProblem(kind === "cv" ? "Give the file a name" : "Describe the image (alt text is required)");
