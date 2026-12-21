@@ -1,0 +1,1 @@
+ALTER TYPE "public"."extra_kind" ADD VALUE 'photo';

@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-literata);
+  --font-heading: var(--font-inter);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Navy Lanterns: dark-only theme. Brand tokens are defined in @theme below. */
+  --background: var(--color-night-950);
+  --foreground: var(--color-mist-100);
+  --card: var(--color-night-900);
+  --card-foreground: var(--color-mist-100);
+  --popover: var(--color-night-900);
+  --popover-foreground: var(--color-mist-100);
+  --primary: var(--color-lantern-400);
+  --primary-foreground: #151a3d;
+  --secondary: var(--color-night-800);
+  --secondary-foreground: var(--color-white-50);
+  --muted: var(--color-night-800);
+  --muted-foreground: #9aa1d6;
+  --accent: var(--color-night-800);
+  --accent-foreground: var(--color-white-50);
+  --destructive: #f87171;
+  --border: var(--color-night-800);
+  --input: var(--color-night-800);
+  --ring: var(--color-lantern-400);
+  --chart-1: var(--color-lantern-400);
+  --chart-2: var(--color-periwinkle-400);
+  --chart-3: var(--color-ok-400);
+  --chart-4: var(--color-mist-100);
+  --chart-5: var(--color-night-800);
+  --radius: 0.625rem;
+  --sidebar: var(--color-night-900);
+  --sidebar-foreground: var(--color-mist-100);
+  --sidebar-primary: var(--color-lantern-400);
+  --sidebar-primary-foreground: #151a3d;
+  --sidebar-accent: var(--color-night-800);
+  --sidebar-accent-foreground: var(--color-white-50);
+  --sidebar-border: var(--color-night-800);
+  --sidebar-ring: var(--color-lantern-400);
+  color-scheme: dark;
+}
+
+@theme {
+  --color-night-950: #0b1030;
+  --color-night-900: #151c4a;
+  --color-night-800: #232a63;
+  --color-periwinkle-400: #8e97e6;
+  --color-mist-100: #d7dafa;
+  --color-white-50: #f2f3ff;
+  --color-lantern-400: #ffc37a;
+  --color-paper-50: #f3ead8;
+  --color-ink-900: #2a2440;
+  --color-ok-400: #6ee7a8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* Public site ambient touches (all off under reduced motion). */
+.hero-stars {
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #f2f3ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 70%, #d7dafa 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 15%, #f2f3ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 45%, #d7dafa 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 80%, #f2f3ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 42% 38%, #8e97e6 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 88%, #f2f3ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 90%, #d7dafa 50%, transparent 51%);
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+.lantern-glow {
+  animation: breathe 5s ease-in-out infinite;
+}
+.lantern-dot {
+  box-shadow: 0 0 0 4px #0b1030, 0 0 18px 4px #ffc37a99;
+  animation: flicker 3.5s ease-in-out infinite;
+}
+@keyframes twinkle {
+  from { opacity: 0.45; }
+  to { opacity: 0.85; }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.8; }
+  55% { opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stars, .lantern-glow, .lantern-dot { animation: none; }
+}
+
+/* ── The illustrated room (spec §7) ─────────────────────────────── */
+.room-spot { cursor: pointer; transition: box-shadow 0.25s, background-color 0.25s; }
+.room-spot:hover, .room-spot:focus-visible { background-color: rgb(255 195 122 / 0.08); box-shadow: 0 0 0 2px rgb(255 195 122 / 0.75), 0 0 32px rgb(255 195 122 / 0.35); }
+.room-spot .room-chip { transition: opacity 0.25s; }
+.room-spot:hover .room-chip, .room-spot:focus-visible .room-chip { opacity: 1; }
+/* On small screens the labels would cover the picture: show them only on focus/hover. */
+@media (max-width: 640px) { .room-spot .room-chip { opacity: 0; } }
+.room-psst { opacity: 0; animation: psst-in 0.8s ease 4s forwards; }
+@keyframes psst-in { to { opacity: 1; } }
+
+.ambient-lamp { background: radial-gradient(circle, rgb(255 195 122 / 0.28), transparent 65%); mix-blend-mode: screen; animation: lamp-breathe 6s ease-in-out infinite; }
+.ambient-lantern { background: radial-gradient(circle, rgb(255 205 120 / 0.85), rgb(255 170 60 / 0.25) 45%, transparent 70%); mix-blend-mode: screen; animation: lantern-flicker 2.6s ease-in-out infinite; }
+.ambient-stars { background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 60% 15%, #fff, transparent), radial-gradient(1.5px 1.5px at 80% 55%, #fff, transparent), radial-gradient(1px 1px at 35% 70%, #fff, transparent); animation: twinkle 4s ease-in-out infinite; }
+.ambient-steam path { fill: none; stroke: rgb(255 255 255 / 0.55); stroke-width: 2.5; stroke-linecap: round; opacity: 0; animation: steam-rise 3.6s ease-in-out infinite; }
+.plants-sway { transform-origin: bottom center; }
+@keyframes lamp-breathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes lantern-flicker { 0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); } 40% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.12); } 70% { opacity: 0.7; } }
+@keyframes steam-rise { 0% { opacity: 0; transform: translateY(12px); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+/* Calm mode (the desk lamp, or the footer switch): the room dims and nothing moves. */
+[data-calm] .room-image { filter: brightness(0.72) saturate(0.85); transition: filter 0.6s; }
+[data-calm] .ambient { display: none; }
+[data-calm] .hero-stars, [data-calm] .lantern-glow, [data-calm] .lantern-dot { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient-lamp, .ambient-lantern, .ambient-stars, .ambient-steam path { animation: none; }
+  .ambient-steam { display: none; }
+  .room-psst { animation: none; opacity: 1; }
+}
+
+/* ── Journey: sticky map + book pages ───────────────────────────── */
+.map-lantern { opacity: 0; background: radial-gradient(circle, rgb(255 210 130 / 0.95), rgb(255 170 60 / 0.35) 45%, transparent 70%); mix-blend-mode: screen; transition: opacity 0.9s ease, transform 0.9s ease; transform: translate(-50%, -50%) scale(0.6); }
+.map-lantern.is-lit { opacity: 1; transform: translate(-50%, -50%) scale(1); animation: lantern-flicker 2.8s ease-in-out 0.9s infinite; }
+@supports (animation-timeline: view()) {
+  .book-page { animation: page-turn linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; transform-origin: left center; }
+  @keyframes page-turn { from { opacity: 0; transform: perspective(1200px) rotateY(-14deg) translateY(30px); } to { opacity: 1; transform: none; } }
+}
+[data-calm] .map-lantern.is-lit { animation: none; }
+[data-calm] .book-page { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .map-lantern, .map-lantern.is-lit { animation: none; transition: none; }
+  .book-page { animation: none; }
+}
+
+/* ── Home hero: the room is the background, the words sit on it and fly past the camera ── */
+.hero-scroll { --p: 0; height: 200vh; background: #0b1030; }
+.hero-stage { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
+/* Portrait screens: the whole room, at the bottom. Landscape: it covers the screen. */
+.hero-room { position: absolute; left: 50%; bottom: 0; width: 100vw; aspect-ratio: 16 / 9; transform: translateX(-50%); }
+@media (min-aspect-ratio: 4/3) {
+  /* Starts nudged right so the words on the left don't cover Ahmed; slides home as the words fly off. */
+  .hero-room {
+    bottom: auto; top: 50%; width: max(100vw, calc(100dvh * 16 / 9));
+    transform: translate(calc(-50% + (1 - min(1, var(--p) * 1.6)) * 14vw), -50%);
+  }
+}
+.hero-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgb(11 16 48 / 0.88) 0%, rgb(11 16 48 / 0.6) 32%, rgb(11 16 48 / 0) 62%);
+  opacity: max(0, calc(1 - var(--p) * 2.2));
+}
+@media not (min-aspect-ratio: 4/3) {
+  .hero-shade { background: linear-gradient(180deg, rgb(11 16 48 / 0.95) 0%, rgb(11 16 48 / 0.7) 45%, rgb(11 16 48 / 0) 70%); }
+}
+.hero-words {
+  position: absolute; z-index: 1; left: clamp(1.5rem, 6vw, 6rem); right: 1.5rem; top: 12dvh; max-width: 40rem;
+  pointer-events: none; transform-origin: 30% 50%;
+  transform: scale(calc(1 + var(--p) * var(--p) * 18));
+  opacity: max(0, calc(1 - var(--p) * 2.3));
+  text-shadow: 0 2px 24px rgb(11 16 48 / 0.85);
+}
+@media (min-aspect-ratio: 4/3) { .hero-words { top: 50%; translate: 0 -50%; } }
+.hero-words a { pointer-events: auto; }
+.hero-words h1 { font-size: clamp(2.6rem, 5.2vw, 4.75rem); }
+.hero-scroll[data-words-gone] .hero-words { visibility: hidden; }
+/* The room's objects only answer clicks once the words have gone. */
+.hero-scroll:not([data-words-gone]) .room-spot { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll { height: 100dvh; }
+  .hero-words { transform: none; opacity: 1; }
+  .hero-room { transform: translate(calc(-50% + 14vw), -50%); }
+  .hero-shade { opacity: 1; }
+  .hero-scroll:not([data-words-gone]) .room-spot { pointer-events: auto; }
+}
+/* No labels or outlines on the picture; keyboard users still see where focus is. */
+.room-spot { cursor: pointer; }
+.room-spot:hover { background: none; box-shadow: none; }
+.room-spot:focus-visible { box-shadow: 0 0 0 2px rgb(255 195 122 / 0.8); }
+
+/* Two drawings of the room: the wide one on landscape screens, the tall one on phones. */
+.room-tall { display: none; }
+@media not (min-aspect-ratio: 4/3) {
+  .room-wide { display: none; }
+  .room-tall { display: block; }
+  .hero-room { aspect-ratio: 1086 / 1448; }
+}
+
+/* The room melts into the page below instead of ending in a hard edge; the fade deepens as you scroll on. */
+.hero-stage::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 24%; pointer-events: none; z-index: 2;
+  background: linear-gradient(to bottom, transparent, var(--color-night-950));
+  opacity: calc(0.4 + max(0, var(--p) - 0.5) * 1.2);
+}
+.hero-scroll { background: var(--color-night-950); }
+@media (prefers-reduced-motion: reduce) { .hero-stage::after { opacity: 1; } }
+
+/* Gentle reveal as a block scrolls into view (browsers without scroll timelines just show it). */
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @keyframes reveal-up { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+[data-calm] .reveal { animation: none; }
+/* Phones: the room starts at the bottom under the words, and rises to the middle as they fly off. */
+@media not (min-aspect-ratio: 4/3) {
+  .hero-room { transform: translate(-50%, calc(-1 * min(1, var(--p) * 1.6) * (100dvh - 100vw * 1448 / 1086) / 2)); }
+}
+@media (max-aspect-ratio: 4/3) and (prefers-reduced-motion: reduce) {
+  .hero-room { transform: translateX(-50%); }
+}
+@media not (min-aspect-ratio: 4/3) {
+  .hero-room { mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 86%, transparent 100%); }
+}

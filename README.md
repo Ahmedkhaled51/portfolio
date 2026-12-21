@@ -1,110 +1,91 @@
+<div align="center">
 
-# AK Portfolio – Professional Web Developer Portfolio
+<img src=".github/room.jpg" alt="Illustration of Ahmed at his desk at night, with a glowing Life Journey map on the wall" width="640">
 
-![Portfolio Preview](![image](https://github.com/user-attachments/assets/bb960928-071f-42c2-96d4-36509733fee9)
+# Ahmed Khaled · Portfolio
 
+**Junior AI Engineer** · *Better than I was yesterday.*
 
-A modern, responsive portfolio showcasing my frontend development skills, projects, and professional experience.
+[Visit the site](https://ahmedkhaled-ai.vercel.app)
 
-## 🌟 Live Demo
-[👉 Visit Live Portfolio](https://ahmedkhaled51.github.io/portfolio/)
+</div>
 
-## 🚀 Key Features
-| Feature | Description |
-|---------|-------------|
-| **Responsive Layout** | Fully adaptive design for all devices |
-| **Interactive UI** | Smooth animations and transitions |
-| **Project Gallery** | Filterable project showcase |
-| **Contact System** | Form with Google Apps Script integration |
-| **Performance** | Optimized for fast loading |
+## What is this?
 
-## 🛠 Tech Stack
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat&logo=githubpages&logoColor=white)
+My portfolio, built as a small illustrated story. You start in my room, scroll through my journey one lantern at a time, then reach my projects and a way to say hi. Behind it is a private dashboard where I update everything without touching code.
 
-## 🏗 Project Structure
-```text
-ak-portfolio/
-├── index.html          # Main entry point
-├── about.html          # Bio & timeline
-├── services.html       # Offered services
-├── portfolio.html      # Project showcase
-├── contact.html        # Contact form
-├── assets/
-│   ├── css/            # All stylesheets
-│   ├── js/             # JavaScript modules
-│   └── images/         # Assets & screenshots
-└── LICENSE             # MIT License
-```
+## Why I made it
 
-## 🛠 Setup & Deployment
-1. Clone repository:
-```bash
-git clone https://ahmedkhaled51.github.io/portfolio/.git
-cd porfolio
-```
-2. Open in browser or use Live Server extension
+- I wanted a recruiter to find my projects and contact details in seconds.
+- I also wanted them to see the person behind the CV, which a template can't show.
+- I wanted to keep it up to date myself, on free hosting.
 
-**Deploy to GitHub Pages:**
-- Push to `main` branch
-- Enable GitHub Pages in repo settings
+## Yes, it's vibe coded
 
-## 📝 Customization Guide
-1. Update personal info in HTML files
-2. Replace placeholder images
-3. Modify color scheme in CSS:
-```css
-:root {
-  --primary: #15ad15;
-  --background: #020817; 
-}
-```
-4. Add/remove projects in portfolio section
+I built this with AI, and I'm happy to say so. **Claude Code wrote the code.** I brought the idea, the story and the content, chose between the options, tried each version and sent back what didn't feel right. The room is an AI-generated illustration.
 
-## 📬 Contact Integration
-To enable the contact form:
-1. Create Google Apps Script
-2. Update form action:
-```html
-<form action="YOUR_SCRIPT_URL" method="POST">
-```
+Vibe coded doesn't mean unchecked: there was a written design before any code, and unit and browser tests cover the main features.
 
-## 📜 License
-```MIT License
+## How it was made
 
-Copyright (c) 2023 Ahmed Khaled
+1. **Discovery:** who I am, who the site is for, and what it must never exaggerate.
+2. **Design:** compared a few concepts and palettes, then wrote one design document.
+3. **Foundation:** database, secure sign-in and tests.
+4. **Dashboard:** projects, journey, journal, photos, skills and messages.
+5. **Public site:** every page, fed by the dashboard.
+6. **The room:** the scrolling intro, clickable objects and a few hidden surprises.
+7. **Launch:** live database, image hosting and deployment.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## Design system: "Navy Lanterns"
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+A calm night, where every milestone is a lantern I lit.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+| Colour | Hex | Used for |
+|---|---|---|
+| Night | `#0b1030` `#151c4a` `#232a63` | Backgrounds, cards and borders |
+| Periwinkle | `#8e97e6` | Lines and secondary accents |
+| Mist | `#d7dafa` | Body text |
+| Lantern | `#ffc37a` | Main buttons, my role, lit lanterns |
+| Paper and ink | `#f3ead8` `#2a2440` | Storybook pages |
 
+- **Type:** Inter for the interface, Literata for stories.
+- **Motion:** slow and soft. It respects your reduced-motion setting, and the desk lamp turns on a calm mode.
+- **Scroll first:** you never have to click to follow the story.
 
-## 📍 Connect With Me
-<p align="center">
-  <a href="mailto:ahmedkhaled5186@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
-  </a>
-  <a href="https://www.linkedin.com/in/ahmedkhaled04/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-  </a>
-  <a href="https://github.com/Ahmedkhaled51">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-  </a>
-</p>
+## Tools, and why
+
+| Tool | Why |
+|---|---|
+| Next.js, React, TypeScript | The site and the dashboard in one app, with type checking |
+| Tailwind CSS, shadcn/ui | Consistent styling on top of accessible components |
+| Neon Postgres, Drizzle | A free hosted database, with typed queries |
+| Better Auth | Dashboard sign-in with two-step verification |
+| Cloudinary | Stores and resizes images |
+| Tiptap | A comfortable editor for writing posts |
+| Zod | Checks data before it is saved |
+| Vitest, Playwright | Test the logic, and the site in a real browser |
+| Vercel | Free hosting |
+
+<details>
+<summary><b>Run it locally</b></summary>
+
+You need Node 22 or newer. No cloud accounts are needed.
+
+1. Run `npm install`.
+2. Copy `.env.example` to `.env.local` and set:
+   - `DATABASE_URL=pglite://./.data/dev`
+   - `MEDIA_STORAGE=fake`
+   - `BETTER_AUTH_URL=http://localhost:3000`
+   - `BETTER_AUTH_SECRET` to any random text of 32 characters or more
+   - `ADMIN_EMAIL` and `ADMIN_NAME` to your own
+3. Create the database: `mkdir .data`, then `npm run db:migrate` and `npm run seed:content`.
+4. Create your admin account: `npm run seed:admin`.
+5. Run `npm run dev` and open http://localhost:3000. The dashboard is at `/admin`.
+
+Run the tests with `npm test` and `npm run test:e2e`.
+
+</details>
+
+---
+
+The story, photos and illustrations are personal, so please don't reuse them.

@@ -1,0 +1,18 @@
+# When this file exists Vercel reads it INSTEAD of .gitignore, so private files are repeated here.
+.env*
+.data
+/content
+/images
+/docs
+/tests
+/scripts
+/.superpowers
+/test-results
+/playwright-report
+/coverage
+.next
+.vercel
+node_modules
+.git
+*.tsbuildinfo
+opencode.json
